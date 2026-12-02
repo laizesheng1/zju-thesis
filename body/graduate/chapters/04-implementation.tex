@@ -1,0 +1,45 @@
+\chapter{MPIS 系统实现}
+\label{chap:implementation}
+
+本章说明两项研究内容在 MPIS 中的实现位置，以及网格、物理场和计算结果之间的数据关系。
+软件集成用于支撑可重复的实验，不作为独立的算法创新结论。
+
+\section{系统架构与数据流}
+% TODO：补充模块图与 Heat--Force 数据流图，区分网格几何与节点场值的所有权。
+\thesisdraftnote
+
+\section{并行装配模块}
+% TODO：说明装配器的调用入口、任务图与稀疏系统的数据组织、线程资源和阶段计时。
+\thesisdraftnote
+
+\section{节点场映射模块}
+\subsection{网格访问与几何缓存}
+\thesisdraftnote
+
+\subsection{多分量接口与诊断}
+% TODO：说明节点优先分量排列、诊断数据及映射失败处理。
+\thesisdraftnote
+
+% TODO：说明直接复用 Mesh 和 Result 的方式，以及必要的接口适配开销。
+% TODO：解释为何物理校正不属于通用映射器；不引入仅供 Cube 使用的网格解析路径。
+
+\section{热--结构耦合流程}
+\subsection{单网格与双网格配置}
+\thesisdraftnote
+
+\subsection{温度传递与结构求解}
+\thesisdraftnote
+
+\subsection{应力重构与结果输出}
+% TODO：描述应力使用的本构参数、参考温度、单元梯度及结果节点顺序。
+\thesisdraftnote
+
+\section{实验入口与运行记录}
+% TODO：说明解析场验证、批处理配置、结果摘要及性能日志。
+% TODO：记录模型、配置、程序版本和参数；正文只保留理解实验所需的信息，操作细节放附录。
+\thesisdraftnote
+
+\section{本章小结}
+% TODO：汇总已实现能力与实验所需接口，避免以单个案例运行成功替代算法验证。
+\thesisdraftnote
+

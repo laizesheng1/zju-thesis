@@ -1,0 +1,9 @@
+% 硕士论文前置部分按本稿目录保留致谢和中英文摘要。
+\cleardoublepage
+\pagenumbering{Roman}
+\pagestyle{previous}
+
+\ifthenelse{\equal{\BlindReview}{true}}
+{}
+{\inputpage{acknowledgement}}
+\inputpage{abstract}

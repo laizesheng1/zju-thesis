@@ -1,0 +1,68 @@
+\chapter{非匹配网格自适应场映射}
+\label{chap:mapping}
+
+本章研究源网格节点场向目标网格节点场的传递。
+方法按节点分量数处理标量或多分量输入，共用空间定位结果；
+热--结构专用的一致性校正依据耦合变量的物理含义单独定义。
+
+\section{热--结构耦合模型}
+\subsection{稳态导热}
+% TODO：说明控制方程、弱形式、导热系数与温度边界条件。
+\thesisdraftnote
+
+\subsection{线性热弹性}
+% TODO：定义位移、应变、应力、本构矩阵、热膨胀系数及参考温度。
+\thesisdraftnote
+
+本文采用热场求解、温度映射和结构响应计算的单向流程。
+后续验证分别考察源场离散误差、跨网格映射误差及目标结构离散误差，
+并通过解析场输入和固定结构网格的对照实验控制这些误差来源。
+
+\section{网格定位与邻域查询}
+% TODO：定义源/目标网格、节点场排列、覆盖条件和映射目标。
+% TODO：说明四面体 BVH、重心坐标和边界点处理；记录目标点越界失败。
+% TODO：给出 BVH 构建和查询流程，以及几何固定时缓存的有效条件。
+\thesisdraftnote
+
+\section{基础映射方法}
+\subsection{最近邻与 P1 插值}
+\thesisdraftnote
+
+\subsection{局部投影}
+\thesisdraftnote
+
+\subsection{局部径向基函数}
+% TODO：给出各方法的方程、邻域规模、矩阵求解和阈值；明确局部投影与全局 L2 投影的区别。
+% TODO：核对 RBF 核函数阶次与多项式增强阶次，不将三次核误写为三次多项式增强。
+% TODO：说明病态检测和低阶回退规则。
+\thesisdraftnote
+
+\section{自适应映射策略}
+\subsection{局部误差指示}
+% TODO：说明留一重构误差、分量归一化与源/目标网格局部尺度比。
+\thesisdraftnote
+
+\subsection{P1 与 RBF 切换准则}
+% TODO：目标节点尺度由目标相邻单元计算；解释各指标的组合方式与阈值含义。
+% TODO：多分量使用一致的空间选择，说明分量尺度、量纲以及零幅值的处理方式。
+% TODO：区分误差指示量与具有严格上界保证的误差估计，未证明前不宣称后者。
+\thesisdraftnote
+
+\section{热载荷虚功校正}
+\subsection{分材料虚功约束}
+% TODO：说明仿射位移测试模式、材料标记、热载荷虚功及参考温度的对应关系。
+\thesisdraftnote
+
+\subsection{最小范数温度修正}
+% TODO：给出约束优化问题，说明秩亏处理，并分别评价修正前后的场误差与虚功偏差。
+\thesisdraftnote
+
+\section{复杂度与适用范围}
+% TODO：区分空间索引、定位缓存、局部重构与多分量复用的时间和内存成本。
+% TODO：描述线性四面体节点场的范围；边自由度、其他单元及其他耦合方程作为后续扩展。
+\thesisdraftnote
+
+\section{本章小结}
+% TODO：总结选择策略与物理校正的作用假设，由第 \ref{chap:experiments} 章实验检验。
+\thesisdraftnote
+
