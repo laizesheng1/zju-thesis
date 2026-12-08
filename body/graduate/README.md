@@ -23,13 +23,13 @@
 - 依据 `HARNESS_ROOT/docs/thesis-proposal/多物理场第二创新点研究/` 的四份资料，并采用后续讨论确定的范围：当前线性四面体、节点标量/多分量场、稳态单向 Heat→Force 验证。
 - 早期资料中的“独立二维原型”是选题阶段方案。正文需以实际完成的 MPIS 实现和实验记录说明工作，不直接照搬旧的实现状态描述。
 - 空间分割前驱图、P1、投影、RBF 等已有技术必须说明来源；本人的改进和可验证贡献需单独界定。仅集成软件或运行案例不构成方法创新结论。
-- 参考文献核查材料作为检索线索。正式引用前核对原文及书目信息，再写入 `body/ref.bib`；本次没有添加未经复核的引用条目。
+- 参考文献核查材料作为检索线索。第一章已引用核实过的论文与项目文档，其余章节补写时继续核对原文及书目信息后再写入 `body/ref.bib`。
 - 图表、加速比、误差和结论等待实际数据补齐；不预设自适应方法优于所有基线。
 - 摘要和致谢位于 `page/graduate/`。计算机专业硕士稿的前置页顺序与三级目录样式由 `page/graduate/master/cs/` 配置。主文件的题目、研究方向和提交日期仍需作者确定。
 
 ## 本地编译
 
-按根目录 README 的要求，在论文根目录执行 `latexmk -xelatex -outdir=out zjuthesis.tex`。
-需要 XeLaTeX、latexmk 及模板依赖。编译产物放入已有忽略规则覆盖的 `out/`。
+在论文根目录执行 `latexmk -xelatex zjuthesis.tex`。
+需要 XeLaTeX、latexmk 及模板依赖；`.latexmkrc` 将编译产物统一写入 `out/final-build/`。
 
 原始模板已在 Git 提交 `5f5afa4` 保存；可使用 `git show 5f5afa4:body/graduate/content.tex` 查看原始正文示例。

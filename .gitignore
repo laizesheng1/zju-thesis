@@ -255,7 +255,8 @@ TSWLatexianTemp*
 *.sta
 
 ### VisualStudioCode ###
-/.vscode/
+/.vscode/*
+!/.vscode/settings.json
 .history
 
 .venv
