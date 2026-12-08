@@ -8,9 +8,9 @@
 | 文件 | 章节与用途 |
 | --- | --- |
 | `chapters/01-introduction.tex` | 绪论：两项研究问题、工作范围与组织结构 |
-| `chapters/02-parallel-assembly.tex` | 有限元离散与并行装配，涵盖空间分割、前驱图与任务调度 |
-| `chapters/03-adaptive-mapping.tex` | 非匹配网格自适应场映射，涵盖局部误差指示、映射选择与热载荷虚功校正 |
-| `chapters/04-implementation.tex` | MPIS 系统实现，涵盖装配、映射模块与热–结构耦合流程 |
+| `chapters/02-parallel-assembly.tex` | 四面体有限元离散与并行装配，涵盖空间分割、前驱图与任务调度 |
+| `chapters/03-adaptive-mapping.tex` | 多物理场耦合与跨网格映射，涵盖局部误差指示、映射选择与热载荷虚功校正 |
+| `chapters/04-implementation.tex` | MPIS 求解器设计与实现，涵盖装配、映射模块与热–结构耦合流程 |
 | `chapters/05-experiments.tex` | 实验验证与性能分析，涵盖装配、解析场映射、热力响应与消融 |
 | `chapters/06-conclusion.tex` | 总结与展望，涵盖两项研究的结论、适用范围和后续方向 |
 | `post/appendix.tex` | 符号、配置及实验复现资料的附录提纲 |
