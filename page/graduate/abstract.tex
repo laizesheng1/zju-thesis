@@ -1,5 +1,38 @@
 \cleardoublepage
 \chapternonum{摘要}
 
+伴随科学技术的持续进步，多物理场耦合仿真在现代工程设计与分析中的重要性日益凸显。面向空间引力波探测卫星研制过程中的多物理场仿真需求，本文以有限元方法为理论基础，围绕单物理场数值计算效率、多物理场耦合仿真架构及其关键算法开展研究，并构建了一套具有良好可扩展性的多物理场集成求解原型系统 MPIS（MultiPhysics Integrated Solver）。本文的主要研究内容如下：
+
+\begin{enumerate}
+    \item 有限元数值计算的高效求解方法。按照四面体单元积分、边界条件处理、全局稀疏矩阵装配和线性方程求解的计算流程，针对各阶段的特点设计相应的加速算法。针对相邻单元向共享自由度并发写入造成的装配冲突，提出基于空间分割前驱图的任务划分与依赖调度方法，并通过局部贡献归并完成矩阵和载荷向量装配，以降低计算开销。
+
+    \item 多物理场耦合架构及关键算法研究。基于松耦合思想组织不同物理场的求解模块，围绕耦合方程求解和参数传递开展研究。在耦合求解中引入预处理器，提高隐式耦合迭代的求解效率；在参数传递中实现高阶光滑插值曲体、投影及径向基函数等数据映射方法，并提出适应不同网格尺度的自适应跨网格场映射方法，以降低传递误差和计算成本。
+
+    \item 多物理场集成求解原型系统的设计与实现。将 MPIS 划分为用户交互、数据管理和仿真计算三个功能模块，以衔接模型配置、数值求解与结果分析。系统支持通过 JSON 文件配置并执行仿真流程，利用网格加密开展不同尺度的计算，并提供交互式可视化功能以查看和分析仿真结果。
+
+    \item 仿真验证与性能分析。选取不同算例，将 MPIS 的计算结果与理论解及商业仿真软件 COMSOL 的结果进行比较，评估求解精度和计算性能；通过消融实验分析不同数据映射方法的作用。结果表明，所提出的方法在保证计算精度的同时显著提高了多物理场耦合仿真的求解效率。
+\end{enumerate}
+
+\bigskip
+\noindent\textbf{关键词：}多物理场耦合仿真；四面体有限元；并行装配；自适应场映射；求解器开发
+
 \cleardoublepage
 \chapternonum{Abstract}
+
+Coupled multiphysics simulation plays an increasingly important role in modern engineering design and analysis. To meet the simulation needs arising in the development of satellites for space-based gravitational-wave detection, this thesis uses the finite element method to investigate computational efficiency in individual physics domains and to develop an architecture and key algorithms for coupled multiphysics simulation. These methods were integrated into an extensible prototype, the MultiPhysics Integrated Solver (MPIS). The work comprises four parts:
+
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \item Efficient finite element solution. Stage-specific acceleration algorithms address tetrahedral element integration, boundary conditions, sparse-matrix assembly, and linear-system solution. A spatial-partition predecessor graph organizes tasks and dependencies to resolve conflicting writes to shared degrees of freedom. Merging local contributions reduces matrix and load-vector assembly costs.
+
+    \item Multiphysics coupling architecture and key algorithms. A loosely coupled architecture was adopted to coordinate the solvers for different physics domains. Preconditioning was introduced to accelerate implicit coupling iterations. Several data mapping methods were implemented for interfield transfer, including high-order smooth surface interpolation, projection, and radial basis function interpolation. An adaptive cross-mesh field mapping method was also proposed to account for differences in mesh resolution and reduce transfer error and computational cost.
+
+    \item Prototype solver development. MPIS comprises three modules for user interaction, data management, and simulation. Together, they support model configuration, numerical solution, and analysis of simulation results. The system uses JSON files to configure and execute simulation workflows, supports mesh refinement for computations at different resolutions, and provides interactive visualization for inspecting and analyzing simulation results.
+
+    \item Verification and performance analysis. For selected test cases, MPIS results were compared with analytical solutions and results obtained using COMSOL to assess solution accuracy and computational performance. Ablation studies were conducted to examine the effects of different data mapping methods. The results show that the proposed methods substantially improve the computational efficiency of coupled multiphysics simulations while maintaining solution accuracy.
+\end{enumerate}
+
+\bigskip
+\noindent\textbf{Keywords:} coupled multiphysics simulation; tetrahedral finite elements;
+parallel assembly; adaptive field mapping; solver development
