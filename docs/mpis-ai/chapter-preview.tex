@@ -1,0 +1,21 @@
+% 在论文根目录编译独立预览，构建命令见本目录 README.md。
+\documentclass[
+    PrintFilePath=false,TwoSide=false,MajorFormat=cs,
+    Degree=graduate,Type=thesis,Period=final,BlindReview=false,
+    Language=chinese,GradLevel=master,
+    ListOfContents=true,ListOfFigures=false,ListOfTables=false,ListOfAlgorithms=false,
+    Title=大语言模型驱动的热结构耦合仿真与分层校验方法
+]{zjuthesis}
+\addbibresource{docs/mpis-ai/references.bib}
+\begin{document}
+\prevstyle
+\pagenumbering{Roman}
+\pagestyle{previous}
+\inputpage{toc}
+\bodystyle
+\setcounter{chapter}{2}
+\raggedbottom
+\input{docs/mpis-ai/03-ai-workflow.tex}
+\poststyle
+\inputbody{post/ref}
+\end{document}

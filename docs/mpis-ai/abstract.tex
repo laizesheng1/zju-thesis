@@ -1,0 +1,39 @@
+% 备选摘要。基于现有算例及配置测试，尚无大语言模型端到端对照结果。
+\cleardoublepage
+\chapternonum{摘要}
+
+空间引力波探测卫星的热变形分析需要在不同网格间传递温度场，映射误差会影响结构响应。使用大语言模型配置仿真时，求解器也可能在偏离设计要求的工况下收敛。针对上述问题，本文依托多物理场集成求解原型系统 MPIS（MultiPhysics Integrated Solver），研究基于线性四面体有限元的稳态单向热--结构耦合求解及其仿真流程。本文的主要研究内容如下：
+
+\begin{enumerate}
+    \item 非匹配网格下的热--结构耦合求解方法。围绕热传导方程装配、温度传递和结构热载荷装配，分析基于空间分割前驱图的并行装配方法。结合局部重构偏差、留一误差与网格尺度比，在四面体线性插值和局部径向基函数插值之间自适应选择。按材料分区约束加权温升积分，对映射后的节点温度作最小范数修正。
+
+    \item 大语言模型辅助的仿真配置与分层校验方法。利用大语言模型将工程需求整理为结构化仿真规格，通过确定性规则校验规格并生成求解器输入。针对热--结构耦合，提出分层校验方案，将用户确认的工况与实际输入逐项比对，检查耦合顺序、网格覆盖和插值回退情况，并区分求解收敛与位移、应力满足验收要求两类判据。
+
+    \item 多物理场集成求解原型系统的扩展。在 MPIS 中实现双网格耦合与批处理接口，记录求解顺序、映射诊断信息和运行状态。将候选参数修改限定在模板允许的范围内，保留修改前后的差异，供工程人员确认后重新计算。
+
+    \item 算例验证与结果分析。在钢支架近等密度非嵌套网格的固定温度场试验中，线性插值、自适应映射和局部径向基函数插值的体积加权温度均方根误差分别为 0.01781、0.01093 和 0.00741~K，首次映射耗时中位数分别为 27.7、117.6 和 191.9~ms。星载计算组件的六组映射配置均收敛且目标节点全部被覆盖，但相对于加密热网格参考解，剔除固定端附近单元后的应力相对 $L_2$ 差异为 3.03\% 至 7.01\%。
+\end{enumerate}
+
+\bigskip
+\noindent\textbf{关键词：}热--结构耦合；四面体有限元；自适应场映射；大语言模型；仿真工作流
+
+\cleardoublepage
+\chapternonum{Abstract}
+
+Predicting thermal deformation in satellites for gravitational-wave detection requires transferring temperatures between meshes. A simulation configured by a large language model (LLM) may also converge under unintended conditions. Using the MultiPhysics Integrated Solver (MPIS), we study steady one-way thermomechanical coupling with linear tetrahedra. The work comprises four parts:
+
+\begin{enumerate}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \item Coupled solution on nonmatching meshes. We examine parallel assembly using a spatial-partition predecessor graph. Reconstruction discrepancies, leave-one-out errors and mesh size ratios guide selection between linear and local radial basis function (RBF) interpolation. A minimum-norm correction preserves weighted temperature-rise integrals by material region.
+
+    \item LLM-assisted configuration and verification. Rules compile structured LLM outputs into solver inputs. Proposed checks compare inputs with approved conditions, track coupling order, coverage and interpolation fallbacks, and assess convergence and structural accuracy separately.
+
+    \item Prototype extensions. MPIS supports separate meshes, batch execution and logging of field order, mapping diagnostics and run status. Template-based parameter changes require engineering approval before reuse.
+
+    \item Verification and analysis. For a fixed temperature field on nonnested steel bracket meshes of similar resolution, linear, adaptive and local RBF interpolation gave volume-weighted root-mean-square errors of 0.01781, 0.01093 and 0.00741~K, respectively. Median first-use times were 27.7, 117.6 and 191.9~ms. All six satellite computing module configurations converged with full coverage. Relative $L_2$ stress differences away from supports ranged from 3.03\% to 7.01\% against a finer thermal mesh reference.
+\end{enumerate}
+
+\bigskip
+\noindent\textbf{Keywords:} thermomechanical coupling; tetrahedral finite elements;
+adaptive field mapping; large language models; simulation workflows
